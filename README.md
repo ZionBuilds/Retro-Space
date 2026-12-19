@@ -1,10 +1,10 @@
-# RETRO SPACE
+# *RETRO SPACE*
 
 # A 2D Arcade Shooter | Unity • C# • Input System
 ---
 ## PROJECT OVERVIEW 
 
-***Retro Space**** is a **2D arcade shooter** where players control a spaceship, dodge incoming alien invaders, and shoot lasers to destroy enemies while earning points and surviving in outer space. 
+***Retro Space*** is a **2D arcade shooter** where players control a spaceship, dodge incoming alien invaders, and shoot lasers to destroy enemies while earning points and surviving in outer space. 
 
 ---
 ### Game Description
