@@ -163,13 +163,13 @@ We need to have a good spawn point direction at the player-ship. No matter where
 </tr>
 </table>
 
-### 03 - Enemies
+### 03 - Enemies Spawning and Duration
 
 **Challenge**
 
 Milestone 1: Establishing enemy spawn positions
 
-I created a `List<Vector3>` to store five predetermined enemy spawn positions near the top of the screen.
+* I created a `List<Vector3>` to store five predetermined enemy spawn positions near the top of the screen.
 
 
 **Implementation**
@@ -201,11 +201,10 @@ if (spawnTimer > 3.0f)
     SpawnEnemies();
 }
 ```
-
+### Enemy Creation and Movement
 Milestone 3: Instantiating five enemies
 
 * I used `Instantiate()` to spawn each enemy at its corresponding position in the vector list.
-
 ```csharp
 void SpawnEnemies()
 {
@@ -216,29 +215,48 @@ void SpawnEnemies()
     Instantiate(invaderFive, enemyPosList[4], Quaternion.identity);
 }
 ```
-
 Milestone 4: Implementing independent enemy movement
 
 * I created a separate `enemy_movement` script to control the enemies' downward movement.
-
 ```csharp
 invaderOne.transform.Translate(
     Vector3.down * enemySpeed * Time.deltaTime
 );
 ```
-
 I also temporarily experimented with Rigidbody2D. However, the enemy movement script independently controlled downward movement rather than relying solely on Rigidbody2D gravity.
-
-
-
-
 </td>
 </tr>
 </table>
 
+### 5\. Kill Box Implementation
+
+Development focus: Removing objects when they reach designated boundaries.
+
+Milestone 1: Laser cleanup
+
+* I used collision detection to identify when a laser reached the designated Finish boundary.
+
+```csharp
+if (collision.gameObject.tag == "Finish")
+{
+    Destroy(gameObject);
+}
+```
+
+Milestone 2: Enemy cleanup
+
+* I also implemented collision detection to destroy enemies when they collided with the enemy Kill Box.
+
+```csharp
+if (collision.gameObject.tag == "Enemy")
+{
+    Destroy(collision.gameObject);
+}
+```
 <table>
 <tr>
 <td>
+
 
 
 ### Development Challenges
@@ -249,6 +267,17 @@ The Following Features were not fully completed in the demonstrated development 
 Implement a boss encounter.
 
 This was due to Time limits and Debugging. 
+Additionally Some of the challenges addressed during development included:
+
+* Debugging laser projectiles that were not moving as intended.
+* Resolving incorrect projectile spawning and duplicate instances.
+* Investigating null-reference errors.
+* Troubleshooting GameManager references and object behavior.
+* Implementing enemy movement independently of Rigidbody-based movement.
+* Connecting collision events to enemy destruction and score updates.
+* Refining enemy positioning and spawning behavior.
+  
+A Kanban board was used to organize development tasks, monitor completed work, and track remaining features. 
 
 </div>
 
@@ -332,7 +361,7 @@ Unity Game Development|C# Programming| 2D GamePlay Systems|
 |**PROJECT:** RetroSpace|
 |**Engine:** Unity|
 |**Language:** C#|
-|**Genre:**: 2D Arcade Shooter|
+|**Genre:** 2D Arcade Shooter|
 
 ---
 Retro Space — Recreating a classic arcade experience through programming, experimentation, and game development.
