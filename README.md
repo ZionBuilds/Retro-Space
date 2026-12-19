@@ -1,7 +1,7 @@
 # *RETRO SPACE*
 
 # A 2D Arcade Shooter | Unity • C# • Input System
-![Unity Logo](images/Unity-Logo.png)
+![Unity Logo](images/Unity%20logo.png)
 ---
 ## PROJECT OVERVIEW 
 
