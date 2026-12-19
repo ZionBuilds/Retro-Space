@@ -54,20 +54,20 @@ The project uses separate scripts to manage individual gameplay systems.
 
 |Scripts|Responsibility|
 |---|---|
-|playership.cs|Player movement, input handling, shooting, and projectile spawning|
+|PlayerShip.cs|Player movement, input handling, shooting, and projectile spawning|
 |BulletMove.cs|Projectile movement, collision detection, enemy destruction, and scoring|
 |enemy_movement.cs|Controls downward enemy movement|
 |kill_Box_lazerscript.cs|Removes laser projectiles through collision detection|
 |kil_box.cs|Handles enemy removal through designated collision areas|
 |GameScript.cs|GameManager functionality and score management|
 #### 1. Player Movement
-The playership script uses Unity's Input System to read directional input through an InputAction.
-The player's movement is calculated using a Vector2 value, movement speed, and Time.deltaTime.
+The PlayerShip script uses Unity's Input System to read directional input through an InputAction.
+The player's movement is calculated using a `Vector2` value, `movement speed`, and `Time.deltaTime`.
 #### 2. Projectile Instantiation
 The shooting mechanic uses Unity's Instantiate() function to create laser projectiles at the player's current position.
-A Y-axis offset positions the projectile above the spaceship before it begins traveling upward.
+A Y axis offset positions the projectile above the spaceship before it begins traveling upward.
 #### 3. Projectile Movement
-The BulletMove script controls projectile movement using Transform.Translate() and Time.deltaTime.
+The BulletMove script controls projectile movement using `Transform.Translate()` and `Time.deltaTime`.
 Projectiles also receive a five-second lifetime through Destroy(gameObject, 5) to prevent unnecessary objects from remaining in the scene.
 #### 4. Enemy Movement and Spawning
 Enemy invaders move downward toward the player using their own movement script.
@@ -79,13 +79,23 @@ Laser projectiles and enemies.
 Projectiles and designated kill boxes.
 Enemies and designated cleanup areas.
 
-In **Unity** , we attach "Tags" towards the **GameObjects** giving it their own reason to exist so we can reference them. 
+In **Unity**, we attach **Tags** to GameObjects to give them identifiable roles so we can **reference them**. 
 
 Example:
 
-|Function|Script|
-|---|---|
-|In the kill_Box_lazerscript.cs , the Lazer will collide with the Kill-Box causing the gameObject(Lazer to be deleted). Clarification don't use Specify your GameObject by "Collision.Lazer" and adding a Public Lazer GameObject because it will only reference that specific Lazer instead of The GameObjects over all. This allows it to detect what Lazer Projectiles detects through collision and destroys it.| void OnCollisionEnter2D(Collision2D collision)                                                                                     { if (collision.gameObject.CompareTag("Lazer")) Destroy(collision.gameObject);}|
+|Function|
+|---|
+|In the kill_Box_lazerscript.cs , the Lazer will collide with the Kill-Box causing the gameObject(Lazer to be deleted). Clarification don't use Specify your GameObject by `Collision.Lazer` and adding a `Public Game Object Lazer` because it will only reference that specific Lazer instead of The `GameObject` over all. This allows it to detect what Lazer Projectiles detects through collision and destroys it.
+```csharp
+void OnCollisionEnter2D(Collision2D collision)                                                                { 
+  if (collision.gameObject.CompareTag("Lazer"))
+  {
+    Destroy(collision.gameObject);
+  }
+}
+
+```
+
 
 
 #### 6. Scoring System and UI
@@ -93,8 +103,156 @@ The projectile collision system communicates with the GameManager to update the 
 Successful enemy eliminations increment the score by one point.
 The project also incorporates a Canvas-based UI that displays the current numerical score during gameplay.
 #### 7. Audio Integration
-Unity's AudioSource component provides shooting sound effects whenever the player fires a projectile.
+Unity's `AudioSource` component provides shooting sound effects whenever the player fires a projectile.
 ****
+---
+
+## Development Challenges
+
+<table>
+<tr>
+<td>
+
+### 01 - PlayerShip Movement
+>[**NOTE**]
+>Development took place over a 12-Day period.
+
+**Challenge**
+
+Implementing Player movement system working through Unity Input System.
+independently through the movement script.
+
+**Implementation**
+* Created the PlayerShip object and began implementing its movement script.
+* Initially implemented movement through the Game Manager script.
+* Later separated the movement functionality into its own player movement script.
+</td>
+</tr>
+</table>
+<table>
+<tr>
+<td>
+
+### 02 - Lazer Movement
+
+**Challenge**
+
+Implementing Player movement system working through Unity Input System.
+independently through the movement script.
+
+**Implementation**
+* Milestone 1: During the first few days of development, I successfully instantiated the laser object at the PlayerShip's position and programmed it to move upward.
+
+Example:
+##### Function
+
+We need to have a good spawn point direction at the player-ship. No matter where the player is I implemented a fixed `yOffset` so its slightly above where the ship is and it can still be where the player is at. I did not have to Implement Hard-coded coordinates or separate spawn points. Additionally I use `Instantiate()` to create new objects. Also watch out to not have your Game-objects in your hierarchy if you want to use them later. Be Sure to add it to the inspector.`Quaternion.identity` allows me not to have rotation especially in a 2D Game. How to use `Quaternion.identity` correctly is can be used by in the context of `Instantiate(gameObject,position,quaternion.identity)`; This also interrupts the Z rotation access
+
+```csharp
+>Vector3 spawnPosition = new Vector3( playerShip.transform.position.x, playerShip.transform.position.y + yOffset,playerShip.transform.position.z);
+
+>GameObject spawnedLazer = Instantiate(lazer, spawnPosition, Quaternion.identity);
+```
+
+
+* Milestone 2: I resolved an issue that caused duplicate lasers to spawn at random positions. The root cause was a duplicated player script attached to the PlayerShip GameObject Variant Prefab. Identifying this duplication allowed me to address the unintended laser spawning behavior.
+
+</td>
+</tr>
+</table>
+
+### 03 - Enemies
+
+**Challenge**
+
+Milestone 1: Establishing enemy spawn positions
+
+I created a `List<Vector3>` to store five predetermined enemy spawn positions near the top of the screen.
+
+
+**Implementation**
+
+Milestone 1: Establishing enemy spawn positions
+
+* I created a `List<Vector3>` to store five predetermined enemy spawn positions near the top of the screen.
+
+```csharp
+enemyPosList = new List<Vector3>
+{
+    new Vector3(4, 7, 0),
+    new Vector3(1, 7, 0),
+    new Vector3(-1, 7, 0),
+    new Vector3(-3, 7, 0),
+    new Vector3(-6, 7, 0)
+};
+```
+Milestone 2: Implementing the spawning timer
+
+* I used `Time.deltaTime` to increment a spawning timer. Once the timer exceeded three seconds, the GameManager called `SpawnEnemies()` and reset the timer.
+
+```csharp
+spawnTimer += Time.deltaTime;
+
+if (spawnTimer > 3.0f)
+{
+    spawnTimer = 0.0f;
+    SpawnEnemies();
+}
+```
+
+Milestone 3: Instantiating five enemies
+
+* I used `Instantiate()` to spawn each enemy at its corresponding position in the vector list.
+
+```csharp
+void SpawnEnemies()
+{
+    Instantiate(invaderOne, enemyPosList[0], Quaternion.identity);
+    Instantiate(invaderTwo, enemyPosList[1], Quaternion.identity);
+    Instantiate(invaderThree, enemyPosList[2], Quaternion.identity);
+    Instantiate(invaderFour, enemyPosList[3], Quaternion.identity);
+    Instantiate(invaderFive, enemyPosList[4], Quaternion.identity);
+}
+```
+
+Milestone 4: Implementing independent enemy movement
+
+* I created a separate `enemy_movement` script to control the enemies' downward movement.
+
+```csharp
+invaderOne.transform.Translate(
+    Vector3.down * enemySpeed * Time.deltaTime
+);
+```
+
+I also temporarily experimented with Rigidbody2D. However, the enemy movement script independently controlled downward movement rather than relying solely on Rigidbody2D gravity.
+
+
+
+
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td>
+
+
+### Development Challenges
+
+
+
+The Following Features were not fully completed in the demonstrated development version:
+Implement a boss encounter.
+
+This was due to Time limits and Debugging. 
+
+</div>
+
+
+
+
 
 
 
@@ -158,7 +316,7 @@ Your explanation goes here.
 |Language: C#|Gameplay programming and referencing other scripts|
 |Unity InputSystem|Player input and action handling|
 |GameObject|Player, enemies, and projectile management|
-|Perfabs|Reusable gameplay objects|
+|Prefabs|Reusable gameplay objects|
 |AudioSource|Shooting sound effects|
 |Unity Canvas UI|On-screen score display|
 |Vector2 / Vector3|Movement and object positioning|
