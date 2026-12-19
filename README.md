@@ -280,62 +280,19 @@ Additionally Some of the challenges addressed during development included:
 A Kanban board was used to organize development tasks, monitor completed work, and track remaining features. 
 
 </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-### Player Movement
-
-Your explanation goes here.
+---
 
 ### Projectile System
 
-Your explanation goes here.
+The projectile system uses Unity's `Transform.Translate()` method allows to move laser projectiles vertically along the Y-axis. Movement is scaled by a configurable `laserSpeed` variable and `Time.deltaTime`, providing frame-rate-independent projectile movement.
+
+The `laserSpeed` is a float used to control the laser Speed.
+
+```csharp
+
+transform.Translate(Vector3.up * laserSpeed * Time.deltaTime);
+```
+
 
 ---
 
